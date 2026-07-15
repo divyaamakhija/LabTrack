@@ -1,0 +1,13 @@
+.back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--grey); margin-bottom: 16px; }
+.back-link:hover { color: var(--primary-dark); }
+.lab-banner {
+  background: linear-gradient(135deg, var(--sidebar), var(--primary-dark)); border-radius: var(--radius); padding: 26px 30px;
+  color: #fff; display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; position: relative; overflow: hidden;
+}
+.lab-banner::before { content: ''; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,0.06); top: -100px; right: 40px; }
+.lab-banner .section-title { color: #fff; }
+.lab-banner .section-sub { color: rgba(255,255,255,0.7); }
+.lab-banner-ring {
+  width: 66px; height: 66px; border-radius: 50%; background: rgba(255,255,255,0.12); border: 3px solid rgba(255,255,255,0.35);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; position: relative; z-index: 1; flex-shrink: 0;
+}

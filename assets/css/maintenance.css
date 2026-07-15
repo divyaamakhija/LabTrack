@@ -1,0 +1,25 @@
+.kanban-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.kanban-col { background: #EFF2F7; border-radius: var(--radius); padding: 14px; min-height: 200px; }
+.kanban-col-head { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 13.5px; padding: 6px 8px 14px; }
+.kanban-col-head .dot { width: 9px; height: 9px; border-radius: 50%; }
+.dot.pending { background: #2563EB; }
+.dot.progress { background: var(--warning); }
+.dot.completed { background: var(--success); }
+.kanban-col-head .count { margin-left: auto; background: #fff; padding: 1px 9px; border-radius: var(--radius-pill); font-size: 11.5px; color: var(--grey); }
+.kanban-list { display: flex; flex-direction: column; gap: 12px; min-height: 80px; }
+.kanban-card {
+  background: var(--card); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm);
+  cursor: grab; transition: transform var(--ease-fast), box-shadow var(--ease-fast); border-left: 4px solid var(--primary);
+}
+.kanban-card:active { cursor: grabbing; }
+.kanban-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.kanban-card.dragging { opacity: 0.4; }
+.kanban-card .kc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.kanban-card .kc-eq { font-weight: 600; font-size: 13.5px; }
+.kanban-card .kc-lab { font-size: 11px; color: var(--grey); margin-top: 2px; }
+.kanban-card .kc-issue { font-size: 12.5px; color: var(--text); margin: 8px 0; line-height: 1.4; }
+.kanban-card .kc-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 11px; color: var(--grey); }
+.kanban-card .kc-engineer { display: flex; align-items: center; gap: 6px; }
+.kanban-card .kc-avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--primary-glow); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 700; }
+.kanban-col.drag-over { background: #E4EFEC; outline: 2px dashed var(--primary); }
+@media (max-width: 950px) { .kanban-board { grid-template-columns: 1fr; } }

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Laboratory — LabTrack Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/laboratory.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell"></div>
+<template id="laboratory-template">
+  <a href="labs.html" class="back-link fade-in"><i class="fa-solid fa-arrow-left"></i> All Laboratories</a>
+  <div class="lab-banner fade-up">
+    <div>
+      <h1 class="section-title" id="labTitle">Lab —</h1>
+      <p class="section-sub" id="labSubtitle" style="margin:0">—</p>
+    </div>
+    <div class="lab-banner-ring" id="labHealthRing">0%</div>
+  </div>
+  <div class="stat-grid stagger" id="labStatGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="card card-pad fade-up">
+    <div class="toolbar">
+      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchInput" placeholder="Search this lab's equipment..." /></div>
+      <select class="filter-select" id="statusFilter">
+        <option value="">All Status</option><option>Working</option><option>Maintenance</option><option>Faulty</option><option>Scrap</option>
+      </select>
+      <button class="btn btn-primary ripple-btn" id="addEqBtn"><i class="fa-solid fa-plus"></i> Add Equipment</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <th data-sort="grr">GRR No. <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="name">Equipment <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="quantity">Qty <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="cost">Cost/Unit <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="purchaseYear">Year <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="status">Status <i class="fa-solid fa-sort"></i></th>
+          <th>Actions</th>
+        </tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div id="emptyState" style="display:none" class="empty-state"><i class="fa-solid fa-inbox"></i><h4>No equipment found</h4><p>Try adjusting your search or filters.</p></div>
+  </div>
+</template>
+<script src="../assets/js/seed-data.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/equipment-form.js"></script>
+<script src="../assets/js/laboratory.js"></script>
+</body>
+</html>

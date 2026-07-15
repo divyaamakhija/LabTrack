@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Laboratories — LabTrack Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell"></div>
+<template id="labs-template">
+  <div class="fade-up" style="margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px">
+    <div>
+      <h1 class="section-title">Laboratories</h1>
+      <p class="section-sub" style="margin:0">Electronics &amp; Computer Science Department · 7 active laboratories</p>
+    </div>
+    <button class="btn btn-primary ripple-btn" id="addEqBtn"><i class="fa-solid fa-plus"></i> Add Equipment</button>
+  </div>
+  <div class="labs-grid stagger" id="labsGrid"></div>
+</template>
+<script src="../assets/js/seed-data.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/equipment-form.js"></script>
+<script src="../assets/js/labs.js"></script>
+</body>
+</html>

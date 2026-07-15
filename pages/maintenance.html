@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maintenance — LabTrack Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/maintenance.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell"></div>
+<template id="maintenance-template">
+  <div class="fade-up" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px">
+    <div>
+      <h1 class="section-title">Maintenance</h1>
+      <p class="section-sub" style="margin:0">Track repair &amp; service tickets across all laboratories</p>
+    </div>
+    <button class="btn btn-primary ripple-btn" id="addTicketBtn"><i class="fa-solid fa-plus"></i> New Ticket</button>
+  </div>
+  <div class="kanban-board fade-up">
+    <div class="kanban-col" data-status="Pending">
+      <div class="kanban-col-head"><span class="dot pending"></span>Pending <span class="count" id="countPending">0</span></div>
+      <div class="kanban-list" id="listPending"></div>
+    </div>
+    <div class="kanban-col" data-status="In Progress">
+      <div class="kanban-col-head"><span class="dot progress"></span>In Progress <span class="count" id="countProgress">0</span></div>
+      <div class="kanban-list" id="listProgress"></div>
+    </div>
+    <div class="kanban-col" data-status="Completed">
+      <div class="kanban-col-head"><span class="dot completed"></span>Completed <span class="count" id="countCompleted">0</span></div>
+      <div class="kanban-list" id="listCompleted"></div>
+    </div>
+  </div>
+</template>
+<div class="modal-overlay" id="ticketModalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3>New Maintenance Ticket</h3><button class="modal-close" id="ticketModalClose"><i class="fa-solid fa-xmark"></i></button></div>
+    <form id="ticketForm">
+      <div class="form-group"><label>Equipment *</label>
+        <select class="form-control" id="tEquipment" required></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Engineer *</label><input class="form-control" id="tEngineer" required placeholder="Assigned to" /></div>
+        <div class="form-group"><label>Priority *</label>
+          <select class="form-control" id="tPriority" required><option>High</option><option selected>Medium</option><option>Low</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Issue Description *</label><textarea class="form-control" id="tIssue" rows="3" required></textarea></div>
+      <div class="form-group"><label>Date</label><input type="date" class="form-control" id="tDate" /></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="ticketCancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary ripple-btn"><i class="fa-solid fa-check"></i> Create Ticket</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="../assets/js/seed-data.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/maintenance.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — LabTrack Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell"></div>
+<template id="dashboard-template">
+  <div class="hero-section fade-up">
+    <div class="hero-shine"></div>
+    <div class="hero-eyebrow" id="heroGreeting">Good Afternoon</div>
+    <h1 id="heroName">Good Afternoon 👋</h1>
+    <p>Every Asset. Every Laboratory. One Platform. Here's a live snapshot of your department's equipment, labs and requests.</p>
+  </div>
+
+  <div class="stat-grid stagger" id="statGrid"></div>
+
+  <div class="chart-grid stagger">
+    <div class="card card-pad chart-card">
+      <h4>Equipment Status</h4>
+      <div class="chart-box"><canvas id="statusChart"></canvas></div>
+    </div>
+    <div class="card card-pad chart-card">
+      <h4>Laboratory Asset Value</h4>
+      <div class="chart-box"><canvas id="labValueChart"></canvas></div>
+    </div>
+    <div class="card card-pad chart-card">
+      <h4>Equipment Distribution</h4>
+      <div class="chart-box"><canvas id="distributionChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="card card-pad fade-up">
+      <h4 style="font-size:13.5px;margin-bottom:16px">Laboratory Health</h4>
+      <div id="labHealthList"></div>
+    </div>
+    <div class="card card-pad fade-up">
+      <h4 style="font-size:13.5px;margin-bottom:6px">Recent Activity</h4>
+      <div id="activityTimeline"></div>
+    </div>
+  </div>
+
+  <div class="card card-pad fade-up">
+    <h4 style="font-size:13.5px;margin-bottom:16px">Quick Actions</h4>
+    <div class="quick-actions-grid">
+      <button class="qa-btn" data-action="add-equipment"><i class="fa-solid fa-plus"></i> Add Equipment</button>
+      <button class="qa-btn" data-action="labs"><i class="fa-solid fa-door-open"></i> Open Laboratories</button>
+      <button class="qa-btn" data-action="report"><i class="fa-solid fa-chart-line"></i> Generate Report</button>
+      <button class="qa-btn" data-action="maintenance"><i class="fa-solid fa-screwdriver-wrench"></i> Maintenance</button>
+      <button class="qa-btn" data-action="borrow"><i class="fa-solid fa-right-left"></i> Borrow Equipment</button>
+    </div>
+  </div>
+</template>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<script src="../assets/js/seed-data.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/equipment-form.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Users — LabTrack Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell"></div>
+<template id="users-template">
+  <div class="fade-up" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px">
+    <div>
+      <h1 class="section-title">Users</h1>
+      <p class="section-sub" style="margin:0">Manage Administrators, Faculty, Lab Assistants &amp; Students</p>
+    </div>
+    <button class="btn btn-primary ripple-btn" id="addUserBtn"><i class="fa-solid fa-user-plus"></i> Add User</button>
+  </div>
+  <div class="toolbar fade-up">
+    <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchInput" placeholder="Search users..." /></div>
+    <select class="filter-select" id="roleFilter">
+      <option value="">All Roles</option><option>Administrator</option><option>Faculty</option><option>Lab Assistant</option><option>Student</option>
+    </select>
+  </div>
+  <div class="card card-pad fade-up">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Actions</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</template>
+<div class="modal-overlay" id="userModalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3 id="userModalTitle">Add User</h3><button class="modal-close" id="userModalClose"><i class="fa-solid fa-xmark"></i></button></div>
+    <form id="userForm">
+      <input type="hidden" id="uId" />
+      <div class="form-group"><label>Full Name *</label><input class="form-control" id="uName" required /></div>
+      <div class="form-group"><label>Email *</label><input type="email" class="form-control" id="uEmail" required /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Role *</label>
+          <select class="form-control" id="uRole" required><option>Administrator</option><option>Faculty</option><option>Lab Assistant</option><option>Student</option></select>
+        </div>
+        <div class="form-group"><label>Department</label><input class="form-control" id="uDept" placeholder="ECS" /></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="userCancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary ripple-btn"><i class="fa-solid fa-check"></i> Save User</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="../assets/js/seed-data.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/users.js"></script>
+</body>
+</html>

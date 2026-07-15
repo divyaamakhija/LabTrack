@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Borrowing — LabTrack Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell"></div>
+<template id="borrowing-template">
+  <div class="fade-up" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px">
+    <div>
+      <h1 class="section-title">Borrowing</h1>
+      <p class="section-sub" style="margin:0">Manage equipment borrow requests &amp; return tracking</p>
+    </div>
+    <button class="btn btn-primary ripple-btn" id="newRequestBtn"><i class="fa-solid fa-plus"></i> Borrow Request</button>
+  </div>
+  <div class="toolbar fade-up">
+    <select class="filter-select" id="statusFilter">
+      <option value="">All Requests</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Returned</option>
+    </select>
+  </div>
+  <div class="card card-pad fade-up">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <th>Requester</th><th>Role</th><th>Equipment</th><th>Laboratory</th><th>Issue Date</th><th>Return Date</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div id="emptyState" style="display:none" class="empty-state"><i class="fa-solid fa-inbox"></i><h4>No borrow requests</h4><p>Create a new request to get started.</p></div>
+  </div>
+</template>
+<div class="modal-overlay" id="borrowModalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3>New Borrow Request</h3><button class="modal-close" id="borrowModalClose"><i class="fa-solid fa-xmark"></i></button></div>
+    <form id="borrowForm">
+      <div class="form-row">
+        <div class="form-group"><label>Requester Name *</label><input class="form-control" id="bRequester" required /></div>
+        <div class="form-group"><label>Role *</label>
+          <select class="form-control" id="bRole" required><option>Faculty</option><option>Student</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Equipment *</label><select class="form-control" id="bEquipment" required></select></div>
+      <div class="form-row">
+        <div class="form-group"><label>Issue Date *</label><input type="date" class="form-control" id="bIssueDate" required /></div>
+        <div class="form-group"><label>Return Date *</label><input type="date" class="form-control" id="bReturnDate" required /></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="borrowCancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary ripple-btn"><i class="fa-solid fa-check"></i> Submit Request</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="../assets/js/seed-data.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/borrowing.js"></script>
+</body>
+</html>

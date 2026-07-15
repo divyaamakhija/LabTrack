@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign In — LabTrack Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/login.css">
+</head>
+<body class="login-body">
+<div class="login-shell">
+
+  <!-- Left: instrumentation / brand panel -->
+  <aside class="login-visual">
+    <div class="visual-circuit" aria-hidden="true"></div>
+    <div class="visual-glow visual-glow-a" aria-hidden="true"></div>
+    <div class="visual-glow visual-glow-b" aria-hidden="true"></div>
+
+    <div class="visual-top reveal" style="--d:0s">
+      <div class="brand-mark">LT</div>
+      <div class="brand-text">
+        <b>LabTrack Pro</b>
+        <span>VESIT &middot; Electronics &amp; Computer Science Dept.</span>
+      </div>
+    </div>
+
+    <div class="scope-panel reveal" style="--d:.12s">
+      <div class="scope-head">
+        <span class="scope-dot"></span> LIVE ASSET FEED
+        <span class="scope-reading">CH1&nbsp;4.2Vpp&nbsp;&middot;&nbsp;1.02kHz</span>
+      </div>
+      <svg class="scope-wave" viewBox="0 0 460 110" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="waveFade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0"/>
+            <stop offset="12%" stop-color="#5EEAD4" stop-opacity="1"/>
+            <stop offset="88%" stop-color="#5EEAD4" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g class="scope-grid-lines">
+          <line x1="0" y1="27.5" x2="460" y2="27.5"/>
+          <line x1="0" y1="55" x2="460" y2="55"/>
+          <line x1="0" y1="82.5" x2="460" y2="82.5"/>
+        </g>
+        <path class="scope-trace" d="M0,55 L20,55 L34,55 C40,55 42,15 48,15 C54,15 56,95 62,95 C68,95 70,55 78,55 L128,55 C134,55 136,15 142,15 C148,15 150,95 156,95 C162,95 164,55 172,55 L222,55 C228,55 230,15 236,15 C242,15 244,95 250,95 C256,95 258,55 266,55 L316,55 C322,55 324,15 330,15 C336,15 338,95 344,95 C350,95 352,55 360,55 L410,55 C416,55 418,15 424,15 C430,15 432,95 438,95 C444,95 446,55 460,55" />
+      </svg>
+    </div>
+
+    <div class="visual-stats reveal" style="--d:.22s">
+      <div class="vstat"><b class="vstat-num" data-count="150">0</b><span>Equipment Tracked</span></div>
+      <div class="vstat"><b class="vstat-num" data-count="7">0</b><span>Active Laboratories</span></div>
+      <div class="vstat"><b class="vstat-num" data-count="99" data-suffix=".9%">0</b><span>Sync Uptime</span></div>
+    </div>
+
+    <blockquote class="visual-quote reveal" style="--d:.3s">
+      “Every Asset. Every Laboratory. One Platform.”
+    </blockquote>
+  </aside>
+
+  <!-- Right: sign-in form -->
+  <main class="login-form-panel">
+    <div class="login-card reveal" style="--d:.15s">
+      <div class="login-card-head">
+        <h1>Welcome back</h1>
+        <p>Sign in to manage your department's labs and equipment.</p>
+      </div>
+
+      <div id="loginError" class="login-error"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input type="email" class="form-control" id="email" placeholder="you@vesit.ac.in" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap password-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" class="form-control" id="password" placeholder="Enter password" required />
+            <button type="button" class="toggle-pw" id="togglePw"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Sign in as</label>
+          <div class="role-grid">
+            <div class="role-option active" data-role="Administrator"><i class="fa-solid fa-user-shield"></i><span>Admin</span></div>
+            <div class="role-option" data-role="Faculty"><i class="fa-solid fa-chalkboard-user"></i><span>Faculty</span></div>
+            <div class="role-option" data-role="Lab Assistant"><i class="fa-solid fa-flask"></i><span>Lab Asst.</span></div>
+            <div class="role-option" data-role="Student"><i class="fa-solid fa-user-graduate"></i><span>Student</span></div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block ripple-btn" id="loginBtn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+      </form>
+
+      <p class="login-foot"><i class="fa-solid fa-shield-halved"></i> Demo mode — any email + password (4+ chars) signs you in. No data leaves your browser.</p>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/seed-data.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/login.js"></script>
+</body>
+</html>

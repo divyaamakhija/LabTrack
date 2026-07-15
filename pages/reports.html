@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reports — LabTrack Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/reports.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell"></div>
+<template id="reports-template">
+  <div class="report-head fade-up">
+    <div>
+      <h1 class="section-title">Reports</h1>
+      <p class="section-sub" style="margin:0">Generate and export analytics reports across the department</p>
+    </div>
+    <div class="report-actions">
+      <button class="btn btn-outline" id="printBtn"><i class="fa-solid fa-print"></i> Print</button>
+      <button class="btn btn-outline" id="excelBtn"><i class="fa-solid fa-file-excel"></i> Excel</button>
+      <button class="btn btn-primary ripple-btn" id="pdfBtn"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+    </div>
+  </div>
+
+  <div class="report-type-grid fade-up" id="reportTypeGrid"></div>
+
+  <div class="card card-pad fade-up">
+    <div class="report-doc-head">
+      <div>
+        <h3 id="reportTitle" style="font-size:16px">Dashboard Report</h3>
+        <p class="section-sub" id="reportDate" style="margin:2px 0 0"></p>
+      </div>
+    </div>
+
+    <div class="stat-grid" id="reportStats" style="grid-template-columns:repeat(4,1fr)"></div>
+
+    <div class="report-chart-grid">
+      <div><h4>Laboratory Asset Value</h4><div class="chart-box" style="height:220px"><canvas id="reportChart1"></canvas></div></div>
+      <div><h4>Equipment Status</h4><div class="chart-box" style="height:220px"><canvas id="reportChart2"></canvas></div></div>
+    </div>
+
+    <h4 style="font-size:13px;margin:26px 0 12px">Laboratory Breakdown</h4>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Laboratory</th><th>Items</th><th>Asset Value</th><th>Working</th><th>Maintenance</th><th>Faulty</th><th>Health</th></tr></thead>
+        <tbody id="reportTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</template>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<script src="../assets/js/seed-data.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/reports.js"></script>
+</body>
+</html>

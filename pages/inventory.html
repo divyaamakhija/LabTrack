@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inventory — LabTrack Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell"></div>
+<template id="inventory-template">
+  <div class="fade-up" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px">
+    <div>
+      <h1 class="section-title">Inventory</h1>
+      <p class="section-sub" style="margin:0">Search, filter, and manage every equipment record across all laboratories</p>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-outline" id="exportBtn"><i class="fa-solid fa-file-arrow-down"></i> Export CSV</button>
+      <button class="btn btn-primary ripple-btn" id="addEqBtn"><i class="fa-solid fa-plus"></i> Add Equipment</button>
+    </div>
+  </div>
+  <div class="toolbar fade-up">
+    <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchInput" placeholder="Search by name, GRR, description..." /></div>
+    <select class="filter-select" id="labFilter"><option value="">All Laboratories</option></select>
+    <select class="filter-select" id="statusFilter">
+      <option value="">All Status</option><option>Working</option><option>Maintenance</option><option>Faulty</option><option>Scrap</option>
+    </select>
+  </div>
+  <div class="result-bar fade-up"><span id="resultCount">0 equipment items found</span></div>
+  <div class="card card-pad fade-up">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <th data-sort="grr">GRR No. <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="name">Equipment <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="quantity">Qty <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="cost">Cost/Unit <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="purchaseYear">Year <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="supplier">Supplier <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="laboratory">Laboratory <i class="fa-solid fa-sort"></i></th>
+          <th data-sort="status">Status <i class="fa-solid fa-sort"></i></th>
+          <th>Actions</th>
+        </tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div id="emptyState" style="display:none" class="empty-state"><i class="fa-solid fa-inbox"></i><h4>No equipment found</h4><p>Try adjusting your search or filters.</p></div>
+    <div class="pagination-bar" id="pagination"></div>
+  </div>
+</template>
+<script src="../assets/js/seed-data.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/equipment-form.js"></script>
+<script src="../assets/js/inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+/* ============================================================
+   LabTrack Pro — Sign-in experience
+   Split panel: left = live instrumentation / brand, right = form
+   ============================================================ */
+
+body.login-body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  overflow-x: hidden;
+}
+
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+/* ---------------------------------------------------------------
+   LEFT — instrumentation panel
+   --------------------------------------------------------------- */
+.login-visual {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 140% at 100% 100%, #0F3049 0%, #082032 55%, #061622 100%);
+  color: #fff;
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+}
+
+.visual-circuit {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(94,234,212,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94,234,212,0.07) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(120% 100% at 20% 20%, #000 10%, transparent 78%);
+  animation: circuitDrift 40s linear infinite;
+}
+@keyframes circuitDrift { from { background-position: 0 0, 0 0; } to { background-position: 210px 84px, 210px 84px; } }
+
+.visual-glow { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+.visual-glow-a { width: 380px; height: 380px; background: rgba(20,184,166,0.30); top: -140px; left: -100px; animation: floatSlow 12s ease-in-out infinite; }
+.visual-glow-b { width: 320px; height: 320px; background: rgba(94,234,212,0.16); bottom: -120px; right: -60px; animation: floatSlow 14s ease-in-out infinite reverse; }
+@keyframes floatSlow { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(18px, -14px); } }
+
+.visual-top { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; }
+.visual-top .brand-mark {
+  width: 46px; height: 46px; border-radius: 13px; flex: none;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
+  box-shadow: 0 8px 22px rgba(20,184,166,0.45);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.35; }
+.brand-text b { font-size: 16.5px; font-weight: 700; letter-spacing: 0.2px; }
+.brand-text span { font-size: 11px; color: rgba(255,255,255,0.55); }
+
+/* Oscilloscope card — the signature element */
+.scope-panel {
+  position: relative; z-index: 2;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(94,234,212,0.18);
+  border-radius: 16px;
+  padding: 18px 20px 8px;
+  backdrop-filter: blur(6px);
+}
+.scope-head {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.6px;
+  color: rgba(255,255,255,0.6); text-transform: uppercase; margin-bottom: 6px;
+}
+.scope-dot { width: 7px; height: 7px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 0 0 rgba(94,234,212,0.6); animation: scopeDotPulse 1.8s ease-out infinite; }
+@keyframes scopeDotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(94,234,212,0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(94,234,212,0); }
+  100% { box-shadow: 0 0 0 0 rgba(94,234,212,0); }
+}
+.scope-reading { margin-left: auto; color: #5EEAD4; }
+.scope-wave { width: 100%; height: 96px; display: block; }
+.scope-grid-lines line { stroke: rgba(255,255,255,0.08); stroke-width: 1; }
+.scope-trace {
+  fill: none; stroke: url(#waveFade); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1400; stroke-dashoffset: 1400;
+  animation: traceDraw 2.6s cubic-bezier(.4,0,.2,1) 0.5s forwards, traceGlow 2.6s ease-in-out 3.1s infinite;
+  filter: drop-shadow(0 0 6px rgba(94,234,212,0.5));
+}
+@keyframes traceDraw { to { stroke-dashoffset: 0; } }
+@keyframes traceGlow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(94,234,212,0.35)); }
+  50% { filter: drop-shadow(0 0 12px rgba(94,234,212,0.7)); }
+}
+
+.visual-stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.vstat { border-left: 2px solid rgba(94,234,212,0.35); padding-left: 12px; }
+.vstat b {
+  display: block; font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: #fff; letter-spacing: 0.2px;
+}
+.vstat span { font-size: 10.5px; color: rgba(255,255,255,0.55); }
+
+.visual-quote {
+  position: relative; z-index: 2; margin: 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 13.5px; font-style: italic; color: rgba(255,255,255,0.72); font-weight: 300;
+}
+
+/* ---------------------------------------------------------------
+   RIGHT — sign-in form
+   --------------------------------------------------------------- */
+.login-form-panel {
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 32px; background: var(--background);
+}
+
+.login-card { width: 100%; max-width: 400px; }
+.login-card-head { margin-bottom: 26px; }
+.login-card-head h1 { font-size: 25px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.login-card-head p { font-size: 13px; color: var(--grey); }
+
+.form-group { margin-bottom: 18px; }
+.form-group > label { display: block; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+
+.input-wrap { position: relative; }
+.input-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--grey); font-size: 13px; transition: color var(--ease-fast); pointer-events: none;
+}
+.input-wrap .form-control { padding-left: 40px; }
+.input-wrap:focus-within .input-icon { color: var(--primary); }
+
+.form-control {
+  width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+  font-family: 'Poppins', sans-serif; font-size: 13.5px; color: var(--text); background: #fff;
+  transition: border-color var(--ease-fast), box-shadow var(--ease-fast);
+}
+.form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow); }
+.form-control::placeholder { color: #A6B0C3; }
+
+.password-wrap .toggle-pw {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none;
+  color: var(--grey); cursor: pointer; font-size: 13px; padding: 4px; transition: color var(--ease-fast);
+}
+.password-wrap .toggle-pw:hover { color: var(--primary-dark); }
+
+.role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.role-option {
+  border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 4px; text-align: center; cursor: pointer;
+  transition: border-color var(--ease-fast), background var(--ease-fast), transform var(--ease-fast); background: #fff;
+}
+.role-option i { display: block; font-size: 15px; margin-bottom: 5px; color: var(--grey); transition: color var(--ease-fast); }
+.role-option span { font-size: 9.5px; font-weight: 600; color: var(--grey); }
+.role-option:hover { border-color: var(--primary-light); transform: translateY(-2px); }
+.role-option.active { border-color: var(--primary); background: var(--primary-glow); }
+.role-option.active i, .role-option.active span { color: var(--primary-dark); }
+
+.btn-block { width: 100%; margin-top: 22px; }
+.btn.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  background-size: 200% 200%;
+  color: #fff; border: none; border-radius: 12px; padding: 13px 18px; font-size: 14px; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 10px 24px rgba(20,184,166,0.32);
+  transition: background-position var(--ease), box-shadow var(--ease-fast), transform var(--ease-fast);
+}
+.btn.btn-primary:hover { background-position: 100% 0; box-shadow: 0 14px 30px rgba(20,184,166,0.42); transform: translateY(-1px); }
+.btn.btn-primary:active { transform: translateY(0); }
+.btn.btn-primary:disabled { opacity: 0.75; cursor: default; transform: none; }
+
+.login-error {
+  display: none; align-items: center; gap: 8px;
+  background: #FEF2F2; border: 1px solid #FCA5A5; color: #B91C1C; font-size: 12px; padding: 10px 12px;
+  border-radius: 10px; margin-bottom: 14px; animation: fadeUp 0.3s ease both;
+}
+.login-error.show { display: flex; }
+
+.login-foot {
+  display: flex; align-items: center; gap: 7px; text-align: center; justify-content: center;
+  font-size: 11px; color: var(--grey); margin-top: 22px; line-height: 1.5;
+}
+.login-foot i { color: var(--primary); }
+
+/* ---------------------------------------------------------------
+   Entrance choreography
+   --------------------------------------------------------------- */
+.reveal { animation: fadeUp 0.7s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--d, 0s); }
+
+/* ---------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .login-shell { grid-template-columns: 1fr; }
+  .login-visual { padding: 36px 32px 30px; gap: 22px; }
+  .visual-quote { display: none; }
+  .login-form-panel { padding: 34px 24px 44px; }
+}
+@media (max-width: 520px) {
+  .visual-stats { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .vstat b { font-size: 18px; }
+  .scope-panel { padding: 14px 14px 6px; }
+  .role-grid { grid-template-columns: repeat(4, 1fr); }
+  .role-option span { font-size: 8.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visual-circuit, .visual-glow, .scope-dot, .scope-trace, .reveal { animation: none !important; }
+  .scope-trace { stroke-dashoffset: 0; }
+}
