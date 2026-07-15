@@ -277,7 +277,7 @@ https://github.com/divyaamakhija
 
 LinkedIn
 
-(Add your LinkedIn URL)
+(https://www.linkedin.com/in/divyaa-makhija-10a0532a7/?skipRedirect=true)
 
 ---
 
